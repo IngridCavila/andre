@@ -24,14 +24,24 @@
 
     // HOME SLIDER & COURSES & CLIENTS
     $('.home-slider').owlCarousel({
-      animateOut: 'fadeOut',
       items:1,
       loop:true,
       dots:false,
-      autoplayHoverPause: false,
       autoplay: true,
+      autoplayTimeout: 5000,
+      autoplaySpeed: 1000,
+      autoplayHoverPause: false,
       smartSpeed: 1000,
     })
+
+    function resumeHomeSlider() {
+      if (!document.hidden) {
+        $('.home-slider').trigger('play.owl.autoplay', [5000, 1000]);
+      }
+    }
+
+    $(document).on('visibilitychange', resumeHomeSlider);
+    $(window).on('focus', resumeHomeSlider);
 
     $('.owl-courses').owlCarousel({
       animateOut: 'fadeOut',
@@ -72,28 +82,6 @@
         }
       }
     });
-
-    $('.team-carousel').owlCarousel({
-      loop: true,
-      margin: 20,
-      autoplay: true,
-      autoplayTimeout: 5000,
-      autoplayHoverPause: true,
-      smartSpeed: 700,
-      nav: true,
-      dots: false,
-      navText: [
-        '<i class="fa fa-angle-left" aria-hidden="true"></i>',
-        '<i class="fa fa-angle-right" aria-hidden="true"></i>'
-      ],
-      responsive: {
-        0: { items: 1 },
-        600: { items: 2 },
-        992: { items: 3 },
-        1200: { items: 4 }
-      }
-    });
-
 
     // SMOOTHSCROLL
     $(function() {
